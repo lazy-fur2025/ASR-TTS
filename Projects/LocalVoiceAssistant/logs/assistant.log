@@ -1,0 +1,994 @@
+2026-12-14 09:36:15,409 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 09:36:15,409 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 09:36:15,409 [INFO] LLM : Gemma 3 1B
+2026-12-14 09:36:15,409 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 09:36:50,163 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 09:36:58,397 [INFO] [ASR] 录音完成。
+2026-12-14 09:36:58,397 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 09:37:07,518 [INFO] [ASR] 耗时：9.12s
+2026-12-14 09:37:07,566 [INFO] ASR 耗时 17.40s
+2026-12-14 09:37:07,566 [INFO] 你: 喂，你好，在吗？
+2026-12-14 09:37:09,625 [ERROR] 本轮对话失败: ConnectionError
+Traceback (most recent call last):
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connectionpool.py", line 499, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connection.py", line 567, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\Software\Python313\Lib\http\client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Software\Python313\Lib\http\client.py", line 1141, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "D:\Software\Python313\Lib\http\client.py", line 1085, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 184, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 154, in _one_round
+    reply = generate_reply(user_text)
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\llm.py", line 17, in generate_reply
+    response = requests.post(
+        OLLAMA_API,
+        json=payload,
+        timeout=180
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+2026-12-14 09:37:28,554 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 09:37:36,744 [INFO] [ASR] 录音完成。
+2026-12-14 09:37:36,744 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 09:37:44,287 [INFO] [ASR] 耗时：7.54s
+2026-12-14 09:37:44,335 [INFO] ASR 耗时 15.78s
+2026-12-14 09:37:44,335 [INFO] 你: 喂，你好，请问你是谁？
+2026-12-14 09:37:46,359 [ERROR] 本轮对话失败: ConnectionError
+Traceback (most recent call last):
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connectionpool.py", line 499, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connection.py", line 567, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "D:\Software\Python313\Lib\http\client.py", line 1381, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Software\Python313\Lib\http\client.py", line 1141, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "D:\Software\Python313\Lib\http\client.py", line 1085, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\urllib3\util\retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 184, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 154, in _one_round
+    reply = generate_reply(user_text)
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\llm.py", line 17, in generate_reply
+    response = requests.post(
+        OLLAMA_API,
+        json=payload,
+        timeout=180
+    )
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "G:\LocalAI\Runtime\ASR\ASR\Lib\site-packages\requests\adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='127.0.0.1', port=11434): Max retries exceeded with url: /api/chat (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=11434): Failed to establish a new connection: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"))
+2026-12-14 09:37:57,042 [INFO] 用户中断 (Ctrl+C)
+2026-12-14 09:37:57,046 [INFO] 本地语音助手已关闭
+2026-12-14 09:43:41,684 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 09:43:41,695 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 09:43:41,695 [INFO] LLM : Gemma 3 1B
+2026-12-14 09:43:41,695 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 09:43:53,034 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 09:44:01,232 [INFO] [ASR] 录音完成。
+2026-12-14 09:44:01,232 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 09:44:09,539 [INFO] [ASR] 耗时：8.31s
+2026-12-14 09:44:09,585 [INFO] ASR 耗时 16.56s
+2026-12-14 09:44:09,585 [INFO] 你: 你好，能听见吗？
+2026-12-14 09:44:33,332 [INFO] LLM 耗时 23.75s
+2026-12-14 09:44:33,332 [INFO] 助手: 你好！是的，我听到了。 😊 
+
+你有什么需要我做的吗？
+2026-12-14 09:45:03,599 [INFO] [TTS] 耗时：29.96s
+2026-12-14 09:45:03,599 [INFO] 回答就绪: 70.57s
+2026-12-14 09:45:03,600 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 09:52:48,328 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 09:52:48,328 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 09:52:48,328 [INFO] LLM : Gemma 3 1B
+2026-12-14 09:52:48,328 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 09:52:48,328 [INFO] 录音完成: rec.wav
+2026-12-14 09:52:48,328 [INFO] ASR 耗时 0.00s
+2026-12-14 09:52:48,329 [INFO] 你: 你好
+2026-12-14 09:52:48,329 [INFO] LLM 耗时 0.00s
+2026-12-14 09:52:48,329 [INFO] 助手: 你好呀
+2026-12-14 09:52:48,629 [INFO] 回答就绪: 0.30s
+2026-12-14 09:52:48,629 [INFO] 用户选择退出
+2026-12-14 09:52:48,629 [INFO] 本地语音助手已关闭
+2026-12-14 12:15:05,286 [INFO] 用户选择退出
+2026-12-14 12:15:05,290 [INFO] 本地语音助手已关闭
+2026-12-14 12:15:30,106 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 12:15:30,106 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 12:15:30,106 [INFO] LLM : Gemma 3 1B
+2026-12-14 12:15:30,106 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 12:15:33,083 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 12:15:41,302 [INFO] [ASR] 录音完成。
+2026-12-14 12:15:41,304 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 12:15:49,043 [INFO] [ASR] 耗时：7.74s
+2026-12-14 12:15:49,088 [INFO] ASR 耗时 16.01s
+2026-12-14 12:15:49,088 [INFO] 你: 你好，说话听得到吗？
+2026-12-14 12:15:51,079 [INFO] LLM 耗时 1.99s
+2026-12-14 12:15:51,079 [INFO] 助手: 你好！我正在听。 😊
+2026-12-14 12:16:01,432 [INFO] [TTS] 耗时：10.05s
+2026-12-14 12:16:01,432 [INFO] 回答就绪: 28.35s
+2026-12-14 12:16:01,434 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 12:17:41,964 [INFO] 用户选择退出
+2026-12-14 12:17:41,967 [INFO] 本地语音助手已关闭
+2026-12-14 15:49:06,867 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 15:49:07,308 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 15:49:07,308 [INFO] LLM : Gemma 3 1B
+2026-12-14 15:49:07,308 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 15:49:11,012 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:49:19,244 [INFO] [ASR] 录音完成。
+2026-12-14 15:49:19,245 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:49:27,049 [INFO] [ASR] 耗时：7.80s
+2026-12-14 15:49:27,089 [INFO] ASR 耗时 16.08s
+2026-12-14 15:49:27,090 [INFO] 你: 你好，说话听见了吗？
+2026-12-14 15:49:29,080 [INFO] LLM 耗时 1.99s
+2026-12-14 15:49:29,080 [INFO] 助手: 你好！我正在听。 😊
+2026-12-14 15:49:39,370 [INFO] [TTS] 耗时：9.98s
+2026-12-14 15:49:39,370 [INFO] 回答就绪: 28.36s
+2026-12-14 15:49:39,372 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 15:50:26,884 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:50:35,099 [INFO] [ASR] 录音完成。
+2026-12-14 15:50:35,101 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:50:42,785 [INFO] [ASR] 耗时：7.68s
+2026-12-14 15:50:42,828 [INFO] ASR 耗时 15.95s
+2026-12-14 15:50:42,829 [INFO] 你: openaiI的最新模型叫做GbT杠6Stra。记住它。
+2026-12-14 15:50:43,528 [INFO] LLM 耗时 0.70s
+2026-12-14 15:50:43,528 [INFO] 助手: GbT杠6Stra。
+2026-12-14 15:50:53,078 [INFO] [TTS] 耗时：9.24s
+2026-12-14 15:50:53,078 [INFO] 回答就绪: 26.20s
+2026-12-14 15:50:53,080 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 15:52:23,104 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:52:31,327 [INFO] [ASR] 录音完成。
+2026-12-14 15:52:31,329 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:52:38,985 [INFO] [ASR] 耗时：7.65s
+2026-12-14 15:52:39,034 [INFO] ASR 耗时 15.94s
+2026-12-14 15:52:39,035 [INFO] 你: 上一轮我跟你说了什么，你能复述一遍吗？
+2026-12-14 15:52:40,217 [INFO] LLM 耗时 1.18s
+2026-12-14 15:52:40,217 [INFO] 助手: 您说您和我之前聊天了，我来复述一遍。您刚才跟我说了什么呢？
+2026-12-14 15:52:50,121 [INFO] [TTS] 耗时：9.60s
+2026-12-14 15:52:50,121 [INFO] 回答就绪: 27.02s
+2026-12-14 15:52:50,123 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 15:53:07,883 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:53:16,055 [INFO] [ASR] 录音完成。
+2026-12-14 15:53:16,057 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:53:23,746 [INFO] [ASR] 耗时：7.69s
+2026-12-14 15:53:23,792 [INFO] ASR 耗时 15.91s
+2026-12-14 15:53:23,792 [INFO] 你: 你要记住，苹果是红色的。
+2026-12-14 15:53:24,516 [INFO] LLM 耗时 0.72s
+2026-12-14 15:53:24,516 [INFO] 助手: 是的，苹果是红色的。
+2026-12-14 15:53:24,823 [ERROR] 本轮对话失败: PermissionError
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 189, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 168, in _one_round
+    visual.set_expression("calm")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 142, in set_expression
+    self._write_control()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 201, in _write_control
+    os.replace(tmp, self.control_file)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_a0vhwp26\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_a0vhwp26\\control.json'
+2026-12-14 15:53:47,414 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:53:55,633 [INFO] [ASR] 录音完成。
+2026-12-14 15:53:55,635 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:53:59,419 [INFO] [ASR] 耗时：3.78s
+2026-12-14 15:53:59,473 [INFO] ASR 耗时 12.06s
+2026-12-14 15:53:59,473 [INFO] 你: 记入验证码3421。
+2026-12-14 15:54:00,278 [INFO] LLM 耗时 0.80s
+2026-12-14 15:54:00,278 [INFO] 助手: 记入验证码3421。
+2026-12-14 15:54:00,585 [ERROR] 本轮对话失败: PermissionError
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 189, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 168, in _one_round
+    visual.set_expression("calm")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 142, in set_expression
+    self._write_control()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 201, in _write_control
+    os.replace(tmp, self.control_file)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_a0vhwp26\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_a0vhwp26\\control.json'
+2026-12-14 15:54:21,893 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:54:30,107 [INFO] [ASR] 录音完成。
+2026-12-14 15:54:30,109 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:54:30,111 [ERROR] 本轮对话失败: PermissionError
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 189, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 144, in _one_round
+    visual.set_expression("cat")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 142, in set_expression
+    self._write_control()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 201, in _write_control
+    os.replace(tmp, self.control_file)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_a0vhwp26\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_a0vhwp26\\control.json'
+2026-12-14 15:54:43,541 [INFO] 用户中断 (Ctrl+C)
+2026-12-14 15:54:43,545 [INFO] 本地语音助手已关闭
+2026-12-14 15:55:02,580 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 15:55:02,589 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 15:55:02,589 [INFO] LLM : Gemma 3 1B
+2026-12-14 15:55:02,589 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 15:55:06,765 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:55:14,950 [INFO] [ASR] 录音完成。
+2026-12-14 15:55:14,952 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:55:18,991 [INFO] [ASR] 耗时：4.04s
+2026-12-14 15:55:19,030 [INFO] ASR 耗时 12.27s
+2026-12-14 15:55:19,030 [INFO] 你: 记住验证码3421。
+2026-12-14 15:55:21,022 [INFO] LLM 耗时 1.99s
+2026-12-14 15:55:21,022 [INFO] 助手: 记住验证码3421。
+2026-12-14 15:55:30,489 [INFO] [TTS] 耗时：9.16s
+2026-12-14 15:55:30,489 [INFO] 回答就绪: 23.73s
+2026-12-14 15:55:30,491 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 15:55:42,312 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:55:50,487 [INFO] [ASR] 录音完成。
+2026-12-14 15:55:50,488 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:55:58,028 [INFO] [ASR] 耗时：7.54s
+2026-12-14 15:55:58,073 [INFO] ASR 耗时 15.77s
+2026-12-14 15:55:58,073 [INFO] 你: 验证码是什么？
+2026-12-14 15:55:59,528 [INFO] LLM 耗时 1.45s
+2026-12-14 15:55:59,528 [INFO] 助手: 验证码就是用来确认你输入的输入，确保你输入的是正确的验证码。 就像验证一张纸，你输入后需要验证是不是你写的。
+2026-12-14 15:56:09,487 [INFO] [TTS] 耗时：9.65s
+2026-12-14 15:56:09,487 [INFO] 回答就绪: 27.18s
+2026-12-14 15:56:09,490 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 15:57:33,134 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 15:57:41,364 [INFO] [ASR] 录音完成。
+2026-12-14 15:57:41,366 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 15:57:49,430 [INFO] [ASR] 耗时：8.06s
+2026-12-14 15:57:49,480 [INFO] ASR 耗时 16.35s
+2026-12-14 15:57:49,480 [INFO] 你: 我的意思是我让你上一轮记得那四个数字。
+2026-12-14 15:57:50,424 [INFO] LLM 耗时 0.94s
+2026-12-14 15:57:50,425 [INFO] 助手: 好的，我明白了。请提供那四个数字。
+2026-12-14 15:58:00,095 [INFO] [TTS] 耗时：9.36s
+2026-12-14 15:58:00,095 [INFO] 回答就绪: 26.97s
+2026-12-14 15:58:00,097 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 15:58:44,962 [INFO] 用户选择退出
+2026-12-14 15:58:44,965 [INFO] 本地语音助手已关闭
+2026-12-14 16:09:22,600 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 16:09:22,600 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 16:09:22,600 [INFO] LLM : Gemma 3 1B
+2026-12-14 16:09:22,600 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 16:09:24,952 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 16:09:33,176 [INFO] [ASR] 录音完成。
+2026-12-14 16:09:33,178 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 16:09:40,832 [INFO] [ASR] 耗时：7.65s
+2026-12-14 16:09:40,873 [INFO] ASR 耗时 15.93s
+2026-12-14 16:09:40,874 [INFO] 你: 验证码5680。
+2026-12-14 16:09:43,193 [INFO] LLM 耗时 2.32s
+2026-12-14 16:09:43,193 [INFO] 助手: 请您提供验证码5680，我无法直接验证。请您输入，我才能进行验证。
+2026-12-14 16:09:52,221 [INFO] [TTS] 耗时：8.72s
+2026-12-14 16:09:52,221 [INFO] 回答就绪: 27.27s
+2026-12-14 16:09:52,223 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 16:10:05,053 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 16:10:13,230 [INFO] [ASR] 录音完成。
+2026-12-14 16:10:13,233 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 16:10:19,552 [INFO] [ASR] 耗时：6.32s
+2026-12-14 16:10:19,593 [INFO] ASR 耗时 14.55s
+2026-12-14 16:10:19,593 [INFO] 你: 验证码是什么来着？重新回答一遍。
+2026-12-14 16:10:21,122 [INFO] LLM 耗时 1.53s
+2026-12-14 16:10:21,123 [INFO] 助手: 验证码是用来确认您是正确的用户来防作弊的。  您需要输入，我才能帮您确认。  请您输入一下。
+2026-12-14 16:10:28,936 [INFO] [TTS] 耗时：7.51s
+2026-12-14 16:10:28,936 [INFO] 回答就绪: 23.89s
+2026-12-14 16:10:28,938 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 16:10:48,779 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 16:10:56,957 [INFO] [ASR] 录音完成。
+2026-12-14 16:10:56,958 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 16:11:02,529 [INFO] [ASR] 耗时：5.57s
+2026-12-14 16:11:02,574 [INFO] ASR 耗时 13.80s
+2026-12-14 16:11:02,574 [INFO] 你: 我让你记住验证码，5680，记住他麻溜了。
+2026-12-14 16:11:03,730 [INFO] LLM 耗时 1.15s
+2026-12-14 16:11:03,730 [INFO] 助手: 我明白了。 别想那么快！ 重新回答一遍。 请您输入一下。
+2026-12-14 16:11:11,827 [INFO] [TTS] 耗时：7.79s
+2026-12-14 16:11:11,827 [INFO] 回答就绪: 23.05s
+2026-12-14 16:11:11,829 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 16:11:27,719 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 16:11:35,886 [INFO] [ASR] 录音完成。
+2026-12-14 16:11:35,888 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 16:11:41,878 [INFO] [ASR] 耗时：5.99s
+2026-12-14 16:11:41,925 [INFO] ASR 耗时 14.21s
+2026-12-14 16:11:41,925 [INFO] 你: 5680。
+2026-12-14 16:11:42,590 [INFO] LLM 耗时 0.66s
+2026-12-14 16:11:42,590 [INFO] 助手: 5680 - 验证码。
+2026-12-14 16:11:48,893 [INFO] [TTS] 耗时：5.99s
+2026-12-14 16:11:48,893 [INFO] 回答就绪: 21.18s
+2026-12-14 16:11:48,895 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 16:12:00,181 [INFO] [ASR] 开始录音，时长 8 秒。
+2026-12-14 16:12:08,356 [INFO] [ASR] 录音完成。
+2026-12-14 16:12:08,358 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 16:12:14,925 [INFO] [ASR] 耗时：6.56s
+2026-12-14 16:12:14,975 [INFO] ASR 耗时 14.80s
+2026-12-14 16:12:14,975 [INFO] 你: 重复一遍。
+2026-12-14 16:12:15,555 [INFO] LLM 耗时 0.58s
+2026-12-14 16:12:15,555 [INFO] 助手: 5680 - 验证码。
+2026-12-14 16:12:22,672 [INFO] [TTS] 耗时：6.81s
+2026-12-14 16:12:22,672 [INFO] 回答就绪: 22.50s
+2026-12-14 16:12:22,675 [INFO] [AUDIO] 正在播放回答……
+2026-12-14 16:12:35,938 [INFO] 用户选择退出
+2026-12-14 16:12:35,941 [INFO] 本地语音助手已关闭
+2026-12-14 17:15:44,069 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:15:44,271 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:44,272 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:44,272 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:44,574 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:15:44,574 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:15:44,775 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:44,776 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:44,777 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:45,078 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:15:45,286 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:45,287 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:45,288 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:45,589 [INFO] 本轮完整播完, 已写入记忆 (历史 4 条)
+2026-12-14 17:15:45,790 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:45,791 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:45,791 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:46,092 [INFO] 本轮完整播完, 已写入记忆 (历史 6 条)
+2026-12-14 17:15:46,294 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:46,296 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:46,297 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:46,600 [INFO] 本轮完整播完, 已写入记忆 (历史 8 条)
+2026-12-14 17:15:46,802 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:46,803 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:46,803 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:47,104 [INFO] 本轮完整播完, 已写入记忆 (历史 10 条)
+2026-12-14 17:15:47,104 [INFO] 对话记忆已清空 (10 条)
+2026-12-14 17:15:47,306 [INFO] 本轮在「录音」阶段被取消
+2026-12-14 17:15:47,306 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:15:47,508 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:47,509 [INFO] 本轮在「识别」阶段被取消
+2026-12-14 17:15:47,509 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:15:47,713 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:47,715 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:47,717 [INFO] 本轮在「推理」阶段被取消
+2026-12-14 17:15:47,717 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:15:47,919 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:47,920 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:47,921 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:48,222 [INFO] 本轮在「合成」阶段被取消
+2026-12-14 17:15:48,222 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:15:48,423 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:48,424 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:48,424 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:48,725 [INFO] 播放被中断, 本轮不写入记忆
+2026-12-14 17:15:48,725 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:15:48,927 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:48,929 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:48,931 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:49,283 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:15:49,284 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:15:49,687 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:49,688 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:49,689 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:49,990 [INFO] 本轮完整播完, 已写入记忆 (历史 4 条)
+2026-12-14 17:15:50,040 [INFO] 对话记忆已清空 (4 条)
+2026-12-14 17:15:50,293 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:50,296 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:50,298 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:50,601 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:15:50,651 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:15:51,054 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:51,055 [ERROR] 本轮对话失败: RuntimeError: 模拟识别崩溃
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 355, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 229, in _one_round
+    user_text = recognize(audio_path)
+  File "C:\Users\Lazy_furry\AppData\Local\Temp\opencode\t030f_flow.py", line 100, in fake_recognize
+    raise error
+RuntimeError: 模拟识别崩溃
+2026-12-14 17:15:56,383 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:15:56,384 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:15:56,384 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:15:56,685 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:17:03,517 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:17:03,958 [INFO] 对话记忆已清空 (4 条)
+2026-12-14 17:17:03,958 [INFO] 对话记忆已清空 (20 条)
+2026-12-14 17:17:03,958 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:17:57,462 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:17:57,470 [INFO] 对话记忆已清空 (4 条)
+2026-12-14 17:17:57,470 [INFO] 对话记忆已清空 (20 条)
+2026-12-14 17:17:57,470 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:18:37,561 [INFO] 开始录音, 上限 60 秒
+2026-12-14 17:18:39,735 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-14 17:18:39,736 [INFO] 开始录音, 上限 60 秒
+2026-12-14 17:18:50,632 [INFO] TTS 合成耗时 9.78s
+2026-12-14 17:18:50,642 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:18:50,642 [INFO] 录音完成: C:\Users\Lazy_furry\AppData\Local\Temp\opencode\t030f_asr_input.wav
+2026-12-14 17:18:58,308 [INFO] ASR 耗时 7.67s
+2026-12-14 17:18:58,359 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:19:17,989 [INFO] 助手: 今天天气晴朗，温度适宜。
+2026-12-14 17:19:29,379 [INFO] TTS 合成耗时 11.09s
+2026-12-14 17:19:29,391 [INFO] 开始播放 reply.wav (3.13s, 22050Hz, 1 ch)
+2026-12-14 17:19:32,781 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:19:32,781 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:19:32,782 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:19:32,782 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:19:32,782 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:19:34,848 [ERROR] 启动检查失败: 连不上 Ollama (http://127.0.0.1:59999/api/tags): <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>. 请先启动 ollama serve
+2026-12-14 17:20:23,011 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:20:23,446 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:20:23,446 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:20:23,446 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:20:23,447 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:20:24,127 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:20:24,131 [ERROR] 本轮对话失败: PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_4lepe2aq\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_4lepe2aq\\control.json'
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 355, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 225, in _one_round
+    visual.set_expression("cat")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 170, in set_expression
+    self._write_control()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 292, in _write_control
+    os.replace(tmp, self.control_file)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_4lepe2aq\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_4lepe2aq\\control.json'
+2026-12-14 17:20:29,322 [INFO] 键盘监听已结束: True
+2026-12-14 17:21:22,526 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:21:22,966 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:21:22,967 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:21:22,967 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:21:23,403 [INFO] 录音完成: x.wav
+2026-12-14 17:21:23,405 [INFO] 你: hi
+2026-12-14 17:21:23,405 [INFO] 助手: ok
+2026-12-14 17:21:23,706 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:21:26,026 [INFO] 键盘监听已结束: True
+2026-12-14 17:22:08,520 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:22:08,954 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:22:08,954 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:22:08,955 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:22:09,630 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:22:09,642 [INFO] 你: 整机冒烟测试
+2026-12-14 17:22:09,645 [INFO] 助手: 这是一次整机冒烟测试。
+2026-12-14 17:22:11,372 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:22:12,247 [INFO] 键盘监听已结束: True
+2026-12-14 17:22:40,644 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:22:40,653 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:22:40,653 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:22:40,653 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:22:40,653 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:22:41,343 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:22:41,350 [INFO] 你: 整机冒烟测试
+2026-12-14 17:22:41,353 [INFO] 助手: 这是一次整机冒烟测试。
+2026-12-14 17:22:42,906 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:22:44,114 [INFO] 键盘监听已结束: True
+2026-12-14 17:23:31,206 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:23:31,644 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:23:31,644 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:23:31,644 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:23:31,644 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:23:32,322 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:23:32,331 [INFO] 你: 整机冒烟测试
+2026-12-14 17:23:32,333 [ERROR] 本轮对话失败: PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_ngs5tyh2\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_ngs5tyh2\\control.json'
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 355, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 242, in _one_round
+    visual.set_expression("sleepy")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 170, in set_expression
+    self._write_control()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 292, in _write_control
+    os.replace(tmp, self.control_file)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_ngs5tyh2\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_ngs5tyh2\\control.json'
+2026-12-14 17:23:37,522 [INFO] 键盘监听已结束: True
+2026-12-14 17:23:38,367 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:23:38,383 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:23:38,383 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:23:38,383 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:23:38,383 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:23:39,068 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:23:39,076 [ERROR] 本轮对话失败: PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_8dvpwkw9\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_8dvpwkw9\\control.json'
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 355, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 225, in _one_round
+    visual.set_expression("cat")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 170, in set_expression
+    self._write_control()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 292, in _write_control
+    os.replace(tmp, self.control_file)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_8dvpwkw9\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_8dvpwkw9\\control.json'
+2026-12-14 17:23:44,253 [INFO] 键盘监听已结束: True
+2026-12-14 17:23:45,047 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:23:45,055 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:23:45,056 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:23:45,056 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:23:45,056 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:23:45,740 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:23:45,747 [INFO] 你: 整机冒烟测试
+2026-12-14 17:23:45,752 [ERROR] 本轮对话失败: PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_c17vi1cy\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_c17vi1cy\\control.json'
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 355, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 242, in _one_round
+    visual.set_expression("sleepy")
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 170, in set_expression
+    self._write_control()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\visual\__init__.py", line 292, in _write_control
+    os.replace(tmp, self.control_file)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] 拒绝访问。: 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_c17vi1cy\\control.json.tmp' -> 'C:\\Users\\LAZY_F~1\\AppData\\Local\\Temp\\dotface_c17vi1cy\\control.json'
+2026-12-14 17:23:50,936 [INFO] 键盘监听已结束: True
+2026-12-14 17:24:34,446 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:24:34,463 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:24:34,463 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:24:34,463 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:24:34,463 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:24:37,052 [INFO] 键盘监听已结束: False
+2026-12-14 17:24:44,769 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:24:44,779 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:24:44,780 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:24:44,780 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:24:44,780 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:24:47,422 [INFO] 键盘监听已结束: False
+2026-12-14 17:25:39,570 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:25:39,570 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:25:39,570 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:25:39,571 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:25:39,571 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:25:40,270 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:25:40,276 [INFO] 你: 整机冒烟测试
+2026-12-14 17:25:40,282 [INFO] 助手: 这是一次整机冒烟测试。
+2026-12-14 17:25:41,831 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:25:43,040 [INFO] 键盘监听已结束: True
+2026-12-14 17:25:43,907 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:25:43,916 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:25:43,916 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:25:43,916 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:25:43,916 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:25:44,607 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:25:44,619 [INFO] 你: 整机冒烟测试
+2026-12-14 17:25:44,622 [INFO] 助手: 这是一次整机冒烟测试。
+2026-12-14 17:25:46,181 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:25:47,415 [INFO] 键盘监听已结束: True
+2026-12-14 17:25:48,235 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:25:48,245 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:25:48,245 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:25:48,245 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:25:48,246 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:25:48,935 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:25:48,944 [INFO] 你: 整机冒烟测试
+2026-12-14 17:25:48,950 [INFO] 助手: 这是一次整机冒烟测试。
+2026-12-14 17:25:50,533 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:25:51,751 [INFO] 键盘监听已结束: True
+2026-12-14 17:25:52,597 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:25:52,610 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-14 17:25:52,610 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-14 17:25:52,610 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-14 17:25:52,610 [INFO] TTS : Piper XiaoYa Medium
+2026-12-14 17:25:53,299 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake.wav
+2026-12-14 17:25:53,305 [INFO] 你: 整机冒烟测试
+2026-12-14 17:25:53,313 [INFO] 助手: 这是一次整机冒烟测试。
+2026-12-14 17:25:54,887 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:25:56,112 [INFO] 键盘监听已结束: True
+2026-12-14 17:26:22,276 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:26:22,491 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:22,492 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:22,492 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:22,793 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:26:22,793 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:26:22,995 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:22,996 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:22,996 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:23,298 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:26:23,502 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:23,503 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:23,503 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:23,804 [INFO] 本轮完整播完, 已写入记忆 (历史 4 条)
+2026-12-14 17:26:24,006 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:24,007 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:24,007 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:24,308 [INFO] 本轮完整播完, 已写入记忆 (历史 6 条)
+2026-12-14 17:26:24,511 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:24,511 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:24,512 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:24,814 [INFO] 本轮完整播完, 已写入记忆 (历史 8 条)
+2026-12-14 17:26:25,017 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:25,018 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:25,019 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:25,321 [INFO] 本轮完整播完, 已写入记忆 (历史 10 条)
+2026-12-14 17:26:25,321 [INFO] 对话记忆已清空 (10 条)
+2026-12-14 17:26:25,522 [INFO] 本轮在「录音」阶段被取消
+2026-12-14 17:26:25,522 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:26:25,724 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:25,724 [INFO] 本轮在「识别」阶段被取消
+2026-12-14 17:26:25,724 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:26:25,926 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:25,927 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:25,927 [INFO] 本轮在「推理」阶段被取消
+2026-12-14 17:26:25,927 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:26:26,129 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:26,132 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:26,133 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:26,461 [INFO] 本轮在「合成」阶段被取消
+2026-12-14 17:26:26,461 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:26:26,664 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:26,666 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:26,667 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:26,969 [INFO] 播放被中断, 本轮不写入记忆
+2026-12-14 17:26:26,970 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:26:27,173 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:27,173 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:27,174 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:27,525 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:26:27,525 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:26:27,930 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:27,931 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:27,934 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:28,236 [INFO] 本轮完整播完, 已写入记忆 (历史 4 条)
+2026-12-14 17:26:28,287 [INFO] 对话记忆已清空 (4 条)
+2026-12-14 17:26:28,546 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:28,550 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:28,554 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:28,855 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:26:28,906 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:26:29,309 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:29,310 [ERROR] 本轮对话失败: RuntimeError: 模拟识别崩溃
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 355, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 229, in _one_round
+    user_text = recognize(audio_path)
+  File "C:\Users\Lazy_furry\AppData\Local\Temp\opencode\t030f_flow.py", line 100, in fake_recognize
+    raise error
+RuntimeError: 模拟识别崩溃
+2026-12-14 17:26:34,667 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:26:34,667 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:26:34,668 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:26:34,969 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:27:39,584 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:27:39,592 [INFO] 对话记忆已清空 (4 条)
+2026-12-14 17:27:39,592 [INFO] 对话记忆已清空 (20 条)
+2026-12-14 17:27:39,592 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:27:42,596 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:27:42,809 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:42,810 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:42,810 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:43,112 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:27:43,112 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:27:43,313 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:43,314 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:43,314 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:43,615 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:27:43,817 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:43,818 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:43,819 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:44,122 [INFO] 本轮完整播完, 已写入记忆 (历史 4 条)
+2026-12-14 17:27:44,323 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:44,325 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:44,325 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:44,627 [INFO] 本轮完整播完, 已写入记忆 (历史 6 条)
+2026-12-14 17:27:44,829 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:44,830 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:44,830 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:45,131 [INFO] 本轮完整播完, 已写入记忆 (历史 8 条)
+2026-12-14 17:27:45,334 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:45,335 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:45,335 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:45,638 [INFO] 本轮完整播完, 已写入记忆 (历史 10 条)
+2026-12-14 17:27:45,639 [INFO] 对话记忆已清空 (10 条)
+2026-12-14 17:27:45,841 [INFO] 本轮在「录音」阶段被取消
+2026-12-14 17:27:45,841 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:27:46,043 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:46,044 [INFO] 本轮在「识别」阶段被取消
+2026-12-14 17:27:46,044 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:27:46,246 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:46,246 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:46,247 [INFO] 本轮在「推理」阶段被取消
+2026-12-14 17:27:46,247 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:27:46,449 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:46,449 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:46,450 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:46,751 [INFO] 本轮在「合成」阶段被取消
+2026-12-14 17:27:46,751 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:27:46,953 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:46,954 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:46,956 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:47,257 [INFO] 播放被中断, 本轮不写入记忆
+2026-12-14 17:27:47,257 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:27:47,459 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:47,459 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:47,460 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:47,811 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:27:47,811 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:27:48,214 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:48,215 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:48,215 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:48,516 [INFO] 本轮完整播完, 已写入记忆 (历史 4 条)
+2026-12-14 17:27:48,567 [INFO] 对话记忆已清空 (4 条)
+2026-12-14 17:27:48,819 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:48,821 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:48,823 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:49,124 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:27:49,175 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:27:49,579 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:49,580 [ERROR] 本轮对话失败: RuntimeError: 模拟识别崩溃
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 358, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 229, in _one_round
+    user_text = recognize(audio_path)
+  File "C:\Users\Lazy_furry\AppData\Local\Temp\opencode\t030f_flow.py", line 100, in fake_recognize
+    raise error
+RuntimeError: 模拟识别崩溃
+2026-12-14 17:27:54,926 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:27:54,927 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:27:54,927 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:27:55,229 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:28:11,955 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:28:11,966 [INFO] 对话记忆已清空 (4 条)
+2026-12-14 17:28:11,966 [INFO] 对话记忆已清空 (20 条)
+2026-12-14 17:28:11,966 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:28:20,421 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:28:20,632 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:20,633 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:20,633 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:20,934 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:28:20,935 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:28:21,136 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:21,137 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:21,137 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:21,438 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:28:21,640 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:21,642 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:21,644 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:21,946 [INFO] 本轮完整播完, 已写入记忆 (历史 4 条)
+2026-12-14 17:28:22,147 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:22,148 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:22,149 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:22,449 [INFO] 本轮完整播完, 已写入记忆 (历史 6 条)
+2026-12-14 17:28:22,652 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:22,652 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:22,653 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:22,954 [INFO] 本轮完整播完, 已写入记忆 (历史 8 条)
+2026-12-14 17:28:23,157 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:23,158 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:23,158 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:23,460 [INFO] 本轮完整播完, 已写入记忆 (历史 10 条)
+2026-12-14 17:28:23,461 [INFO] 对话记忆已清空 (10 条)
+2026-12-14 17:28:23,663 [INFO] 本轮在「录音」阶段被取消
+2026-12-14 17:28:23,663 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:28:23,865 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:23,866 [INFO] 本轮在「识别」阶段被取消
+2026-12-14 17:28:23,866 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:28:24,067 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:24,068 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:24,068 [INFO] 本轮在「推理」阶段被取消
+2026-12-14 17:28:24,069 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:28:24,271 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:24,271 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:24,272 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:24,574 [INFO] 本轮在「合成」阶段被取消
+2026-12-14 17:28:24,574 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:28:24,776 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:24,778 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:24,779 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:25,081 [INFO] 播放被中断, 本轮不写入记忆
+2026-12-14 17:28:25,081 [INFO] 对话记忆已清空 (0 条)
+2026-12-14 17:28:25,283 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:25,283 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:25,284 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:25,635 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:28:25,635 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:28:26,040 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:26,041 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:26,043 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:26,344 [INFO] 本轮完整播完, 已写入记忆 (历史 4 条)
+2026-12-14 17:28:26,395 [INFO] 对话记忆已清空 (4 条)
+2026-12-14 17:28:26,648 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:26,648 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:26,649 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:26,950 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-14 17:28:27,001 [INFO] 对话记忆已清空 (2 条)
+2026-12-14 17:28:27,405 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:27,406 [ERROR] 本轮对话失败: RuntimeError: 模拟识别崩溃
+Traceback (most recent call last):
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 358, in _conversation_loop
+    _one_round()
+    ~~~~~~~~~~^^
+  File "G:\LocalAI\Projects\LocalVoiceAssistant\src\main.py", line 229, in _one_round
+    user_text = recognize(audio_path)
+  File "C:\Users\Lazy_furry\AppData\Local\Temp\opencode\t030f_flow.py", line 100, in fake_recognize
+    raise error
+RuntimeError: 模拟识别崩溃
+2026-12-14 17:28:32,756 [INFO] 录音完成: G:\LocalAI\Audio\Output\fake_reply.wav
+2026-12-14 17:28:32,758 [INFO] 你: 今天天气怎么样？
+2026-12-14 17:28:32,759 [INFO] 助手: 今天多云转晴，适合出门。
+2026-12-14 17:28:33,060 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-15 17:23:27,984 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-15 17:23:27,984 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-15 17:23:27,984 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-15 17:23:27,984 [INFO] TTS : Piper XiaoYa Medium
+2026-12-15 17:23:28,017 [ERROR] 启动检查失败: Ollama 里没有模型 gemma3:1b (现有: 无)
+2026-12-15 17:23:51,817 [INFO] === Local AI Voice Assistant V0.1 ===
+2026-12-15 17:23:51,824 [INFO] ASR : SenseVoiceSmall INT8
+2026-12-15 17:23:51,824 [INFO] LLM : Gemma 3 1B (gemma3:1b)
+2026-12-15 17:23:51,824 [INFO] TTS : Piper XiaoYa Medium
+2026-12-15 17:23:58,092 [INFO] 开始录音, 上限 60 秒
+2026-12-15 17:24:01,646 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-15 17:24:01,648 [INFO] 录音完成: G:\LocalAI\Audio\Input\recording.wav
+2026-12-15 17:24:03,802 [INFO] ASR 耗时 2.15s
+2026-12-15 17:24:03,845 [INFO] 你: 大人恕罪，看着方晴这副前居后宫的丑态。狄仁。
+2026-12-15 17:24:08,069 [INFO] 助手: 这副样子真是…不太好看。
+2026-12-15 17:24:30,151 [INFO] TTS 合成耗时 21.78s
+2026-12-15 17:24:30,170 [INFO] 开始播放 reply.wav (3.44s, 22050Hz, 1 ch)
+2026-12-15 17:24:34,555 [INFO] 本轮完整播完, 已写入记忆 (历史 2 条)
+2026-12-15 17:24:43,852 [INFO] 对话记忆已清空 (2 条)
+2026-12-15 17:24:45,299 [INFO] 键盘监听已结束: True
